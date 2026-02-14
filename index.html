@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div class="card-container" id="cardContainer">
+        
+        <div class="falling-leaves-layer" id="fallingLeavesLayer"></div>
+
+        <div class="envelope-wrapper" id="startBtn">
+            <div class="heart"></div>
+            <div class="text-click">Click Aquí Mi Amor ❤️</div>
+        </div>
+
+        <div class="main-content hidden-opacity" id="mainContent">
+            
+            <div class="text-column">
+                <div class="poem-area">
+                    <h3 class="title">Para el amor de mi vida:</h3>
+                    <p id="typewriterText" class="poem-text"></p>
+                </div>
+                
+                <div class="timer-area hidden-opacity" id="timerArea">
+                    <p class="timer-label">Mi amor por ti comenzó hace mucho tiempo pero soy feliz desde que te tengo y eso fue hace...</p>
+                    <div class="timer" id="timer">Calcuando...</div>
+                </div>
+            </div>
+
+            <div class="tree-column">
+                <div class="tree-container">
+                    <img src="tronco.png" alt="Tronco" class="trunk-img" id="trunkImg">
+                    <div class="leaves-container" id="leavesContainer"></div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="ground-line"></div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

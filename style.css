@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    /* NUEVO FONDO DE SAN VALENTÍN */
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    font-family: 'Nunito', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Opcional: un patrón sutil de corazones encima del degradado */
+.bg-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 2.5L8.5 1C7  -0.5 4.5 -0.5 3 1C1.5 2.5 1.5 5 3 6.5L10 13.5L17 6.5C18.5 5 18.5 2.5 17 1C15.5 -0.5 13 -0.5 11.5 1L10 2.5Z' fill='%23ffffff' fill-opacity='0.2'/%3E%3C/svg%3E");
+    opacity: 0.5;
+}
+
+.card-container {
+    background-color: #fdf2e9; /* Color crema */
+    width: 90%;
+    max-width: 800px;
+    height: 500px;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(163, 66, 66, 0.3);
+    z-index: 10;
+}
+
+/* --- Botón de Inicio y Animaciones Básicas (Igual que antes) --- */
+.envelope-wrapper {
+    position: absolute;
+    z-index: 20;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.5s;
+}
+.envelope-wrapper:hover { transform: scale(1.1); }
+
+.heart {
+    background-color: #d32f2f;
+    display: inline-block;
+    height: 50px;
+    margin: 0 10px;
+    position: relative;
+    transform: rotate(-45deg);
+    width: 50px;
+    animation: heartbeat 1.2s infinite;
+}
+.heart:before, .heart:after {
+    content: "";
+    background-color: #d32f2f;
+    border-radius: 50%;
+    height: 50px;
+    position: absolute;
+    width: 50px;
+}
+.heart:before { top: -25px; left: 0; }
+.heart:after { left: 25px; top: 0; }
+
+@keyframes heartbeat {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+.text-click { margin-top: 30px; color: #5d4037; font-weight: bold; font-size: 1.2rem; }
+
+.fall { animation: dropToGround 1s forwards cubic-bezier(0.6, -0.28, 0.735, 0.045); }
+@keyframes dropToGround {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(200px) scale(0.2); opacity: 0; }
+}
+
+.hidden-opacity { opacity: 0; pointer-events: none; transition: opacity 1s; }
+
+/* --- ESTRUCTURA PRINCIPAL Y MOVIMIENTO --- */
+
+.main-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    /* Inicialmente centrado */
+    justify-content: center; 
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+}
+
+/* Columna Izquierda (Texto) - Inicialmente colapsada */
+.text-column {
+    width: 0%; /* Empieza oculta */
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #4e342e;
+    white-space: nowrap; /* Evita que el texto se rompa mientras se anima el ancho */
+    overflow: hidden;
+    transition: all 3s ease-in-out; /* Transición suave */
+    text-align: center;
+}
+
+/* Columna Derecha (Árbol) - Inicialmente ocupa todo */
+.tree-column {
+    width: 100%; /* Empieza ocupando todo el espacio */
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center; /* Centrado horizontalmente */
+    align-items: flex-end;
+    transition: all 1.5s ease-in-out;
+}
+
+/* --- ESTADO FINAL (Cuando se activa la clase .final-layout) --- */
+.card-container.final-layout .main-content {
+     justify-content: space-between; /* Separa los elementos */
+}
+
+.card-container.final-layout .text-column {
+    width: 55%; /* Aparece el texto */
+    opacity: 1;
+    white-space: normal;
+}
+
+.card-container.final-layout .tree-column {
+    width: 45%; /* El árbol se mueve a la derecha */
+}
+
+
+/* --- Estilos del Texto --- */
+.title { font-size: 1.1rem; margin-bottom: 10px; color: #5d4037; }
+.poem-text { font-size: 1.4rem; line-height: 1.4; font-weight: 400; min-height: 80px; margin-bottom: 20px; }
+.timer-area { margin-top: 10px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10px; }
+.timer-label { font-size: 0.9rem; color: #795548; margin-bottom: 5px; }
+.timer { font-size: 1.2rem; font-weight: 700; color: #3e2723; }
+
+/* --- Árbol con Imagen --- */
+.tree-container {
+    position: relative;
+    /* CAMBIA ESTOS VALORES */
+    width: 450px;   /* Antes era 350px - Hazlo más ancho */
+    height: 900px;  /* Antes era 450px - Hazlo más alto */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* Estilo para la IMAGEN del tronco */
+.trunk-img {
+    width: auto;
+    height: 0%; 
+    /* ¡AQUÍ ESTÁ LA CLAVE! Aumenta este número */
+    max-height: 460px; /* Antes era 250px. Prueba con 400px o 500px */
+    transition: height 5s ease-in-out;
+    position: relative;
+    z-index: 1;
+    bottom: -10px; 
+}
+
+/* Clase para hacer crecer el tronco */
+.trunk-img.grown {
+    height: 90%; 
+}
+
+.leaves-container {
+    position: absolute;
+    /* Ajusta este bottom según donde termine tu imagen del tronco */
+    bottom: 230px; 
+    left: 50%;
+    width: 250;
+    height: 100;
+    z-index: 2;
+}
+
+/* Hojas súper densas */
+.leaf {
+    position: absolute;
+    /* Sin tamaño de fuente base, se define en JS */
+    opacity: 0;
+    transform: scale(0);
+    animation: popIn 0.6s forwards; /* Animación más rápida */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Un poco de sombra para profundidad */
+}
+@keyframes popIn { to { opacity: 1; transform: scale(1); } }
+
+/* Línea del suelo */
+.ground-line {
+    position: absolute;
+    bottom: 35px; left: 40px; right: 40px;
+    height: 2px; background-color: #5d4037;
+    opacity: 0; transition: opacity 1s; z-index: 5;
+}
+.show-ground .ground-line { opacity: 1; }
+
+/* Hojas Cayendo */
+.falling-leaves-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 15; overflow: hidden;
+}
+.falling-leaf {
+    position: absolute; opacity: 0.9;
+    animation: fallDiagonal 5s linear forwards;
+}
+@keyframes fallDiagonal {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(-400px, 500px) rotate(360deg); opacity: 0; }
+}
